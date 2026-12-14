@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study Supervisor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1420">
+<meta name="description" content="Study timer that watches your desk with the front camera and alerts you when you walk away. Runs fully on your phone.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><h1>Study Supervisor <span aria-hidden="true">📚</span></h1><p id="tagline">Stay focused. Stay at your desk.</p></header>
+
+<main>
+  <!-- HOME -->
+  <section id="view-home" class="view">
+    <div class="card">
+      <div class="row between"><h2>Today</h2><span id="goalText" class="muted"></span></div>
+      <div class="bar"><div id="goalBar"></div></div>
+      <p id="todayStats" class="muted small"></p>
+    </div>
+
+    <div class="card">
+      <h2>Start a session</h2>
+      <label for="taskName">What are you studying?</label>
+      <input id="taskName" type="text" maxlength="80" placeholder="e.g. Chapter 4 – Algorithms" autocomplete="off">
+      <label for="duration">Duration (minutes)</label>
+      <div class="row">
+        <button class="chip" data-min="25">25</button>
+        <button class="chip" data-min="45">45</button>
+        <button class="chip" data-min="60">60</button>
+        <button class="chip" data-min="90">90</button>
+        <input id="duration" type="number" min="1" max="600" inputmode="numeric">
+      </div>
+      <label class="check"><input id="useCamera" type="checkbox"> <span>Watch my desk with the camera</span></label>
+      <button id="startBtn" class="primary">Start studying</button>
+      <p class="muted small">Prop your phone up so the front camera sees your face and keep the app open. Nothing is recorded or uploaded.</p>
+    </div>
+
+    <div class="card">
+      <h2>Recent sessions</h2>
+      <ul id="recentList" class="list"></ul>
+    </div>
+  </section>
+
+  <!-- SESSION -->
+  <section id="view-session" class="view" hidden>
+    <div class="card center">
+      <p id="sessTask" class="muted"></p>
+      <div id="clock" class="clock" role="timer" aria-live="off">00:00</div>
+      <div class="bar"><div id="sessBar"></div></div>
+      <div id="badge" class="badge unavailable">Camera off</div>
+      <p id="badgeSub" class="muted small"></p>
+      <div class="camwrap" id="camwrap" hidden><video id="video" playsinline muted autoplay></video></div>
+      <div class="row gap">
+        <button id="pauseBtn" class="secondary">Pause</button>
+        <button id="stopBtn" class="danger">End</button>
+      </div>
+      <button id="retryCam" class="link" hidden>Retry camera</button>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="view-history" class="view" hidden>
+    <div id="historyBody"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="view-settings" class="view" hidden>
+    <div class="card">
+      <h2>Study</h2>
+      <label for="sGoal">Daily goal (hours)</label>
+      <input id="sGoal" type="number" min="0.5" max="24" step="0.5" inputmode="decimal">
+      <label for="sDuration">Default session length (minutes)</label>
+      <input id="sDuration" type="number" min="1" max="600" inputmode="numeric">
+    </div>
+    <div class="card">
+      <h2>Supervision</h2>
+      <label class="check"><input id="sCamera" type="checkbox"> <span>Use camera supervision</span></label>
+      <label for="sAway">Alert after being away (seconds)</label>
+      <input id="sAway" type="number" min="5" max="600" inputmode="numeric">
+      <label for="sCooldown">Repeat alert every (seconds)</label>
+      <input id="sCooldown" type="number" min="10" max="1800" inputmode="numeric">
+      <label class="check"><input id="sSound" type="checkbox"> <span>Alert sound</span></label>
+      <label class="check"><input id="sVibrate" type="checkbox"> <span>Vibrate</span></label>
+      <label class="check"><input id="sNotify" type="checkbox"> <span>Notifications</span></label>
+      <button id="testAlert" class="secondary">Test alert</button>
+    </div>
+    <div class="card">
+      <h2>Your data</h2>
+      <p class="muted small">Everything is stored only on this phone.</p>
+      <button id="clearData" class="danger">Delete all history</button>
+    </div>
+    <p id="settingsSaved" class="muted small center" aria-live="polite"></p>
+  </section>
+</main>
+
+<nav id="nav">
+  <button data-view="home" class="active">Home</button>
+  <button data-view="history">History</button>
+  <button data-view="settings">Settings</button>
+</nav>
+
+<div id="alertOverlay" class="overlay" hidden role="alertdialog" aria-live="assertive">
+  <div class="overlay-box"><h2 id="alertTitle"></h2><p id="alertMsg"></p><button id="alertOk" class="primary">I'm here</button></div>
+</div>
+
+<div id="confirm" class="overlay" hidden role="dialog">
+  <div class="overlay-box"><h2 id="confirmTitle"></h2><p id="confirmMsg"></p>
+    <div class="row gap"><button id="confirmNo" class="secondary">Cancel</button><button id="confirmYes" class="danger">Confirm</button></div></div>
+</div>
+
+<script src="detector.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
