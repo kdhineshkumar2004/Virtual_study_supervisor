@@ -119,3 +119,10 @@ To compile the application into a standalone executable that runs without requir
 ## License
 
 Personal Productivity Utility. Licensed under MIT.
+## Running Tests
+
+The unit tests use Python's built-in `unittest`. From the project root, run:
+
+```cmd
+python -m unittest discover -s tests
+```
